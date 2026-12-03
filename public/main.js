@@ -8,10 +8,10 @@ for(const id of ['role','bio','detail','collaboration'])document.getElementById(
 for (const paragraph of p.background || []) document.getElementById('background').append(el('p','detail background-paragraph',paragraph));
 for (const paragraph of document.querySelectorAll('.intro-copy .bio, .intro-copy .detail')) {
   const text = paragraph.textContent;
-  const fragments = text.split(/(Hongxiang Fan|Zhenhua Zhu|Yu Wang)/g);
+  const fragments = text.split(/(Dr\. Hongxiang Fan|Prof\. Wayne Luk|Dr\. Jiankang Deng|Dr\. Zhenhua Zhu|Prof\. Yu Wang)/g);
   paragraph.replaceChildren();
   for (const fragment of fragments) {
-    paragraph.append(['Hongxiang Fan', 'Zhenhua Zhu', 'Yu Wang'].includes(fragment) ? el('strong', '', fragment) : document.createTextNode(fragment));
+    paragraph.append(['Dr. Hongxiang Fan', 'Prof. Wayne Luk', 'Dr. Jiankang Deng', 'Dr. Zhenhua Zhu', 'Prof. Yu Wang'].includes(fragment) ? el('strong', '', fragment) : document.createTextNode(fragment));
   }
 }
 if(p.affiliation)document.getElementById('affiliation').textContent=p.affiliation;
@@ -57,8 +57,7 @@ async function recordVisit() {
   await refreshVisitors();
 }
 if (location.hostname.endsWith('.github.io')) {
-  const info = document.querySelector('.visitor-info');
-  info.replaceChildren(el('h2', '', 'Visitors'), link('View live visitor statistics', 'https://wenxi-gao-research.chattydragonfly16.chatgpt.site/#visitors'));
+  document.querySelector('.visitor-info').remove();
 } else {
   recordVisit();
   setInterval(()=>{if(!document.hidden)refreshVisitors();},30000);

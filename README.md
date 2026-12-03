@@ -1,20 +1,24 @@
-# Wenxi Gao homepage
+# Wenxi Gao
 
-Hosted source is in public/; server implementation is in worker/index.mjs. Edit public/profile.js for personal details and publications.
+Personal academic homepage: **https://wxgao8.github.io/**
 
-Build: node scripts/build.mjs
-Check: node scripts/check-worker.mjs
+Biography, publications, internship and contact information.
 
-The Worker embeds all assets and uses the Sites-managed BUCKET R2 binding for anonymous visit records. Only approximate country, city and minute-level timestamp are saved; no full IP address, name or device identifiers are retained. The public visitor panel summarizes the latest 1,000 records and refreshes every 30 seconds. Browser session storage suppresses repeat visits within 30 minutes in the same tab; counts are approximate, not unique people. Bots are excluded on a best-effort basis. Source records persist in the bucket.
+## Update the website
 
-The QR encodes https://wenxi-gao-research.chattydragonfly16.chatgpt.site and is served locally at assets/website-qr.png.
+- Edit `public/profile.js` for biography, links and publications.
+- Edit `public/style.css` for appearance.
+- Add images to `public/assets/`.
+- Push to `main`; GitHub Actions deploys `public/` to GitHub Pages.
 
-GitHub Pages: copy contents of public/ into a Pages repository. The worker analytics endpoints require this hosted Worker and do not run on GitHub Pages. The Pages workflow publishes public/ as a static fallback.
+## Local preview
 
-Education, conference labels and author lists follow the owner's supplied content. LiteVAR's linked arXiv version additionally lists Xuefei Ning; the homepage follows the owner-supplied workshop author list.
+```sh
+python3 -m http.server 8080 --directory public
+```
 
-Browser QA was unavailable in this environment. Worker request handling, embedded assets and analytics have automated checks.
+Open http://localhost:8080.
 
-Public hosted site: https://wenxi-gao-research.chattydragonfly16.chatgpt.site
+The QR code in `public/assets/website-qr.png` links to this homepage.
 
-This repository excludes Sites hosting identity. For GitHub Pages, the page is static; the visitor panel requires a separately configured analytics backend.
+`worker/` and `scripts/` contain optional backend utilities; GitHub Pages serves the static website only.
