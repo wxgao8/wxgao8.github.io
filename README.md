@@ -9,7 +9,7 @@ Biography, publications, internship and contact information.
 - Edit `public/profile.js` for biography, links and publications.
 - Edit `public/style.css` for appearance.
 - Add images to `public/assets/`.
-- Push to `main`; GitHub Actions deploys `public/` to GitHub Pages.
+- Copy updated files from `public/` to the repository root, then push to `main`. GitHub Pages serves the root directly.
 
 ## Local preview
 
