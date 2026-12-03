@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile('dist/server/index.js','utf8');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const objects=[];
+const env={BUCKET:{put:async(key,body,options)=>objects.unshift({key,customMetadata:options.customMetadata}),list:async()=>({objects})}};
+const origin='https://test.example';
+let response=await worker.fetch(new Request(origin),env);assert.equal(response.status,200);assert.match(await response.text(),/Visitors/);
+response=await worker.fetch(new Request(origin+'/assets/portrait.png'),env);assert.equal(response.headers.get('Content-Type'),'image/png');
+response=await worker.fetch(new Request(origin+'/api/visit',{method:'POST',headers:{Origin:'https://other.example'}}),env);assert.equal(response.status,403);
+const request=new Request(origin+'/api/visit',{method:'POST',headers:{Origin:origin,'CF-Connecting-IP':'192.0.2.1','User-Agent':'test-browser'}});Object.defineProperty(request,'cf',{value:{city:'London',country:'GB'}});
+response=await worker.fetch(request,env);assert.equal(response.status,200);assert.equal(objects.length,1);assert.deepEqual(Object.keys(objects[0].customMetadata).sort(),['city','country','time']);assert.ok(!JSON.stringify(objects).includes('192.0.2.1'));
+response=await worker.fetch(new Request(origin+'/api/visitors'),env);const stats=await response.json();assert.equal(stats.count,1);assert.equal(stats.recent[0].city,'London');assert.equal(stats.countries[0].country,'GB');
+response=await worker.fetch(new Request(origin+'/missing'),env);assert.equal(response.status,404);
+console.log('Worker assets, location persistence, aggregation and cross-origin rejection: OK');
