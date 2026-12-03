@@ -10,6 +10,6 @@ response=await worker.fetch(new Request(origin+'/assets/portrait.png'),env);asse
 response=await worker.fetch(new Request(origin+'/api/visit',{method:'POST',headers:{Origin:'https://other.example'}}),env);assert.equal(response.status,403);
 const request=new Request(origin+'/api/visit',{method:'POST',headers:{Origin:origin,'CF-Connecting-IP':'192.0.2.1','User-Agent':'test-browser'}});Object.defineProperty(request,'cf',{value:{city:'London',country:'GB'}});
 response=await worker.fetch(request,env);assert.equal(response.status,200);assert.equal(objects.length,1);assert.deepEqual(Object.keys(objects[0].customMetadata).sort(),['city','country','time']);assert.ok(!JSON.stringify(objects).includes('192.0.2.1'));
-response=await worker.fetch(new Request(origin+'/api/visitors'),env);const stats=await response.json();assert.equal(stats.count,1);assert.equal(stats.recent[0].city,'London');assert.equal(stats.countries[0].country,'GB');
+response=await worker.fetch(new Request(origin+'/api/visitors'),env);const stats=await response.json();assert.equal(stats.count,1);assert.ok(!('recent' in stats));assert.equal(stats.countries[0].country,'GB');
 response=await worker.fetch(new Request(origin+'/missing'),env);assert.equal(response.status,404);
 console.log('Worker assets, location persistence, aggregation and cross-origin rejection: OK');

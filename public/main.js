@@ -44,12 +44,6 @@ async function refreshVisitors() {
     status.textContent = data.count + ' recent recorded visits · ' + data.countries.length + ' countries / regions';
     const countries = document.getElementById('visitor-countries'); countries.replaceChildren();
     for (const row of data.countries.slice(0,8)) countries.append(el('span', 'country-chip', row.country + ' · ' + row.count));
-    const recent = document.getElementById('visitor-recent'); recent.replaceChildren();
-    for (const row of data.recent.slice(0,6)) {
-      const item=el('li'); item.append(el('span','', [row.city,row.country].filter(Boolean).join(', ') || 'Location unavailable'));
-      const time=el('time','',new Date(row.time).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})); time.dateTime=row.time; item.append(time); recent.append(item);
-    }
-    if(!data.count) recent.append(el('li','','No visits recorded yet.'));
   } catch {status.textContent='Visitor statistics are temporarily unavailable.';}
 }
 async function recordVisit() {

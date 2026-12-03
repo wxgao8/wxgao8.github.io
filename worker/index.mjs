@@ -21,7 +21,7 @@ export default {
    const listing=await env.BUCKET.list({prefix:'visits/',limit:1000,include:['customMetadata']});
    const rows=listing.objects.map(x=>x.customMetadata).filter(Boolean);
    const counts=new Map();for(const row of rows)counts.set(row.country,(counts.get(row.country)||0)+1);
-   return json({count:rows.length,limit:1000,countries:[...counts].map(([country,count])=>({country,count})).sort((a,b)=>b.count-a.count),recent:rows.slice(0,6)});
+   return json({count:rows.length,limit:1000,countries:[...counts].map(([country,count])=>({country,count})).sort((a,b)=>b.count-a.count)});
   }
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Method not allowed',{status:405});
   const asset=ASSETS[url.pathname==='/'?'/index.html':url.pathname];
