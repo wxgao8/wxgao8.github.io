@@ -3,7 +3,7 @@ window.PROFILE = {
   name: 'Wenxi Gao',
   chineseName: '',
   affiliation: "MRes · Imperial College London",
-  role: "Multimodal reasoning · Efficient AI systems",
+  role: "Multimodal reasoning · Efficient AI systems · 3D-DRAM-based accelerator",
   bio: "I received my Master of Research (MRes) in Artificial Intelligence and Machine Learning with Distinction from Imperial College London, supervised by Dr. Hongxiang Fan, with research guidance from Prof. Wayne Luk and Dr. Jiankang Deng.",
   background: ["Previously, I was a visiting researcher at Tsinghua University, supervised by Dr. Zhenhua Zhu and Prof. Yu Wang, working on near-memory computing and AI accelerators.", "I received my bachelor's degree in Electronic Science and Technology from Beihang University."],
   detail: "My current research interests lie in multimodal reasoning and efficient AI systems.",
